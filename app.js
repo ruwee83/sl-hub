@@ -2,7 +2,7 @@
 /* සිංහල / English text. HTML හි data-i18n="key" සහ JS හි t('key') මගින් භාවිත වේ. */
 const I18N = {
   si: {
-    pageTitle: 'SL Hub - ශ්‍රී ලංකා පුවත්, කාලගුණය, රේඩියෝ',
+    pageTitle: 'SL Hub - ශ්‍රී ලංකා පුවත්, කාලගුණය, ලග්න පලාපල, රේඩියෝ',
     skip: 'ප්‍රධාන අන්තර්ගතයට යන්න',
     nNews: 'පුවත්', nWeather: 'කාලගුණය', nRadio: 'රේඩියෝ',
     themeToLight: 'ආලෝක තේමාවට මාරු වන්න', themeToDark: 'අඳුරු තේමාවට මාරු වන්න', langAria: 'භාෂාව මාරු කරන්න',
@@ -66,11 +66,11 @@ const I18N = {
     dTitle: 'Data භාවිතය', dToday: 'අද', dWeek: 'දින 7', dMonth: 'මේ මාසය',
     dNote: 'ආසන්න අගයක් පමණයි. Stream එකේ bitrate එක සහ ඇහුණ වේලාව අනුව ගණන් කරයි. Bitrate නොදන්නා නාලිකා 128 kbps ලෙස සලකයි. මෙය ඔබේ උපකරණයේ පමණක් සුරැකේ.',
     dReset: 'මකන්න', dConfirm: 'Data ගණන සියල්ල මකන්නද?', dResetOk: 'Data ගණන මකා දමන ලදී',
-    footerNote: 'පුවත් ශීර්ෂ ඒවායේ මුල් ප්‍රකාශකයින්ට අයිතියි. කාලගුණය Open-Meteo වෙතින්. රේඩියෝ නාලිකා ඒවායේ හිමිකරුවන්ගේ.',
+    footerNote: 'පුවත් ශීර්ෂ ඒවායේ මුල් ප්‍රකාශකයින්ට අයිතියි. කාලගුණය Open-Meteo වෙතින්. ලග්න පලාපල පරිගණකයෙන් ගණනය කළ සාමාන්‍ය මාර්ගෝපදේශයකි. රේඩියෝ නාලිකා ඒවායේ හිමිකරුවන්ගේ.',
     footerBy: 'ඔබේම SL Hub'
   },
   en: {
-    pageTitle: 'SL Hub - Sri Lanka news, weather and radio',
+    pageTitle: 'SL Hub - Sri Lanka news, weather, horoscope and radio',
     skip: 'Skip to main content',
     nNews: 'News', nWeather: 'Weather', nRadio: 'Radio',
     themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme', langAria: 'Change language',
@@ -134,10 +134,12 @@ const I18N = {
     dTitle: 'Data usage', dToday: 'Today', dWeek: 'Last 7 days', dMonth: 'This month',
     dNote: 'Estimate only, based on stream bitrate and listening time. Stations with unknown bitrate count as 128 kbps. Stored on this device only.',
     dReset: 'Reset', dConfirm: 'Clear all usage data?', dResetOk: 'Usage cleared',
-    footerNote: 'Headlines belong to their original publishers. Weather by Open-Meteo. Radio streams belong to their station owners.',
+    footerNote: 'Headlines belong to their original publishers. Weather by Open-Meteo. Horoscope readings are computed, general guidance. Radio streams belong to their station owners.',
     footerBy: 'Your own SL Hub'
   }
 };
+
+if (typeof LAGNA_TXT !== 'undefined') { Object.assign(I18N.si, LAGNA_TXT.si); Object.assign(I18N.en, LAGNA_TXT.en) }
 
 /* උපයෝගිතා: storage, භාෂාව, තේමාව, toast, ලංකා වේලාව, navigation */
 const $ = id => document.getElementById(id);
@@ -916,6 +918,7 @@ onLang(() => { applyTheme(); clockLast = ''; tickClock() });
 initNav();
 initNews();
 initWeather();
+if (typeof initLagna === 'function') initLagna();
 initRadio();
 applyI18n();
 tickClock(); setInterval(tickClock, 1000);
