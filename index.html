@@ -126,11 +126,16 @@
     <div class="sec-head">
       <div><h2 data-i18n="lgH">ලග්න පලාපල</h2><p class="sub" data-i18n="lgSub"></p></div>
     </div>
+    <label class="fl lg-pick"><span data-i18n="lgPickDateL">වෙනත් දිනයක පලාපල බලන්න</span><input type="date" id="lgPickDate"></label>
     <div class="lg-today" id="lgToday" aria-live="polite"></div>
     <h3 class="lg-h" data-i18n="lgPick">ඔබේ ලග්නය / රාශිය තෝරන්න</h3>
     <div class="lg-signs" id="lgSigns" role="group" data-i18n-aria="lgSignAria"></div>
     <div class="lg-grid">
-      <article class="lg-detail" id="lgDetail" aria-live="polite"></article>
+      <div class="lg-left">
+        <article class="lg-detail" id="lgDetail" aria-live="polite"></article>
+        <div class="lg-compat" id="lgCompat"></div>
+        <div class="lg-copy"><button type="button" class="btn ghost sm" id="lgCopyBtn" data-i18n="lgCopy">පලාපලය පිටපත් කරන්න</button> <span id="lgCopyStatus" role="status"></span></div>
+      </div>
       <aside class="lg-find">
         <h3 data-i18n="lgFindH">ඔබේ ලග්නය සොයන්න</h3>
         <p class="sub" data-i18n="lgFindSub"></p>
@@ -266,6 +271,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" preload="none"></audio>
 
+<script src="lagna-phrases.js"></script>
 <script src="lagna.js"></script>
 <script src="app.js"></script>
 </body>
