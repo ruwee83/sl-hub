@@ -174,6 +174,38 @@ const LG_HOUSE = {
   7: [4, 3, 5, 4], 8: [1, 1, 2, 1], 9: [2, 2, 3, 3], 10: [5, 5, 3, 4], 11: [5, 5, 4, 4], 12: [2, 1, 2, 2]
 };
 
+/* එක් භාවයකට අමතර වාක්‍ය 2ක්: දිනය සහ රාශිය අනුව එකක් තෝරයි (පුනරාවර්තනය අඩු කිරීමට) */
+const LG_EXTRA = {
+  si: {
+    1: ['ඔබේ රාශියේ සිටින චන්ද්‍රයා නිසා ආත්ම විශ්වාසය ඉහළ යයි. ආහාර සහ විවේකය සතුටක් ගෙන දේ. හැඟීම්වලට යටවී තීරණ නොගන්න.', 'ශරීරයට සැහැල්ලුවක් දැනෙන දවසක්. තමන්ගේම කටයුතු සඳහා කාලය වෙන් කරන්න. අනුන්ගේ කතාවලින් ඉක්මනින් රිදෙන්නට පුළුවන් නිසා ඉවසීමෙන් සිටින්න.'],
+    2: ['අනපේක්ෂිත වියදමක් පැමිණිය හැක. මුදල් සම්බන්ධ වැදගත් තීරණ අද නොගෙන හෙට දක්වා තබන්න. නිවැසියන් සමඟ කතා කිරීමේදී මෘදු වන්න.', 'අත මුදල් හුවමාරුව පරෙස්සමෙන් කරන්න. නොසැලකිලිමත් වචන නිසා ඥාතීන් සමඟ අමනාපයක් ඇති විය හැක. නිහඬව කළ හැකි වැඩ අවසන් කරන්න.'],
+    3: ['ධෛර්යය සහ උනන්දුව වැඩි දවසක්. අතපසු වූ වැඩ අවසන් කර ගැනීමට, ලිපි ලේඛන සහ සන්නිවේදන කටයුතු සඳහා සුදුසුයි.', 'මිතුරන් හෝ සහෝදරයන් හරහා ප්‍රයෝජනවත් අවස්ථාවක් ලැබිය හැක. අලුතෙන් දෙයක් ඉගෙන ගැනීමට හෝ කෙටි ගමනකට යෑමට හොඳ දවසක්.'],
+    4: ['සිත අවුල් සහගත විය හැක. ගෘහ කටයුතු සහ මව පිළිබඳ කරුණු ගැන සැලකිලිමත් වන්න. වාහන ධාවනයේදී පරෙස්සම් වන්න.', 'ගෙදර දොරේ හෝ දේපළ සම්බන්ධයෙන් සුළු අවුලක් ඇති විය හැක. විවේකයට සහ සන්සුන් සංගීතයට කාලය යොමු කරන්න. ඉක්මන් ගනුදෙනු නොකරන්න.'],
+    5: ['සිතේ කලබලයක් හෝ නොසන්සුන්කමක් දැනෙන්නට පුළුවන්. දරුවන්ගේ අධ්‍යාපන කටයුතු ගැන විමසිලිමත් වන්න. අවදානම් ගනුදෙනු හෝ සූදු වැනි දේ මඟ හරින්න.', 'බලාපොරොත්තු වූ ලෙස දේවල් නොගැළපෙන්නට පුළුවන්. අධෛර්යමත් නොවී සැලසුම් නැවත පරීක්ෂා කර බලන්න. ආහාර පාලනය කරගන්න.'],
+    6: ['තරඟකාරී පරිසරයක දක්ෂතා පෙන්වීමට හැකි දවසක්. පැරණි ණය හෝ රෝග තත්ත්ව පිළිබඳ සැහැල්ලුවක් ලැබේ. ව්‍යායාම ආරම්භයට සුදුසුයි.', 'ඔබට විරුද්ධ අයගේ බලපෑම අඩු වේ. නිලධාරී හෝ නීතිමය කටයුතු තිබේ නම් ඉදිරියට ගෙන යාමට හොඳයි. සෞඛ්‍ය පරීක්ෂණයක් කර ගැනීමට සුදුසුයි.'],
+    7: ['ජීවන සහකරු හෝ සහකාරිය සමඟ සුහදත්වය වැඩි වේ. හවුල් ව්‍යාපාර සහ නව ගනුදෙනුකරුවන් සමඟ සාකච්ඡා සාර්ථක වේ.', 'උත්සවයක දී හෝ සමාජ හමුවක දී ප්‍රයෝජනවත් පුද්ගලයෙකු හමුවිය හැක. විවාහ යෝජනා සහ ආදර සබඳතා සඳහා යහපත් දවසක්.'],
+    8: ['චන්ද්‍රාෂ්ටම දිනයකි. අධික වෙහෙසක් හෝ අනපේක්ෂිත බාධාවක් තිබිය හැක. වැදගත් අත්සන් කිරීම්, ගමන් බිමන් සහ නව ආරම්භයන් මේ දවසට නොයොදන්න. ආහාර පාලනයෙන් සහ සන්සුන්ව සිටින්න.', 'චන්ද්‍රාෂ්ටම දිනයකි. කතාබහේදී ඉවසීමෙන් සිටින්න, වාද විවාද මඟ හරින්න. සාමාන්‍ය දෛනික කටයුතු පමණක් කර, විශාල තීරණ හෙට දවසට ඉඩ දෙන්න.'],
+    9: ['දුර ගමන් හෝ උසස් අධ්‍යාපන කටයුතුවලදී ප්‍රමාදයන් ඇති විය හැක. ගුරුවරුන් හෝ වැඩිහිටියන්ගේ උපදෙස් පිළිගන්න. පින්කම්වලට යොමු වන්න.', 'බලාපොරොත්තු වූ සහයෝගය නොලැබී යා හැක. ඉවසීමෙන් සහ අධිෂ්ඨානයෙන් ඉදිරියට යන්න. නීතිමය කටයුතු පරෙස්සමෙන් කරන්න.'],
+    10: ['රැකියාවේ ඉහළ ප්‍රතිඵල ලැබෙන දවසක්. දිගුකාලයක් අපේක්ෂා කළ ඉලක්කයක් ළං වේ. ව්‍යාපාරිකයන්ට නව ගනුදෙනු සඳහා සුදුසුයි.', 'ඔබේ දක්ෂතාවට පිළිගැනීමක් ලැබේ. වගකීම් වැඩි වුවත් එය හොඳින් ඉටු කර ගැනීමට හැකි වේ. වැදගත් රැස්වීම් අද තබාගන්න.'],
+    11: ['ආදායම් මාර්ග වැඩි වීමට හෝ බලාපොරොත්තු වූ මුදලක් ලැබීමට ඉඩ ඇත. ඥාති මිතුරන්ගෙන් සහයෝගය ලැබේ. සුබ ආරම්භයන් සඳහා හොඳයි.', 'වාසනාවන්ත දවසක්. මිතුරු හමුවීමකින් හෝ වැඩ බිමෙන් සතුටුදායක පුවතක් ලැබේ. ඉගෙනීම සහ ආයෝජන සැලසුම් සඳහා ද සුදුසුයි.'],
+    12: ['නොසිතූ වියදම් නිසා අත මුදල් අඩු විය හැක. විවේකය අඩු වීමෙන් වෙහෙසක් දැනේ. දහම් කටයුතු සහ ඥාති උපකාරවලට යොමු වන්න.', 'අනවශ්‍ය ගමන් බිමන් සහ වියදම් මඟ හරින්න. නින්ද අඩු වීම නිසා මානසික අසහනයක් ඇති විය හැක. සන්සුන් පරිසරයක කාලය ගත කරන්න.']
+  },
+  en: {
+    1: ['With the Moon in your own sign, confidence is up. Food and rest bring comfort. Do not let moods drive your decisions.', 'You feel light in the body. Set aside time for your own tasks, and stay patient because small remarks may sting.'],
+    2: ['An unexpected expense may turn up. Leave big money decisions until tomorrow and keep your tone gentle at home.', 'Handle cash carefully. Careless words could upset relatives, so finish the quiet tasks you can do alone.'],
+    3: ['Courage and energy run high. Good for clearing pending tasks, paperwork and communication.', 'A useful opening may come through friends or siblings. A good day to learn something new or take a short trip.'],
+    4: ['Your mind may feel unsettled. Look after household matters and take care when driving.', 'A small hassle at home or over property is possible. Make time for rest and calm music, and avoid rushed deals.'],
+    5: ['Some restlessness is possible. Keep an eye on children’s studies and avoid risky deals or gambling.', 'Things may not go as hoped. Do not lose heart; re-check your plans and watch what you eat.'],
+    6: ['A day to show your skill in a competitive setting. Old debts or health worries ease. Good for starting exercise.', 'The influence of those against you fades. Good for official or legal matters and for a health check-up.'],
+    7: ['Closeness with your partner grows. Talks with business partners and new clients go well.', 'You may meet a useful person at a gathering. A good day for proposals and romantic ties.'],
+    8: ['A Chandrashtama day. Expect fatigue or an unexpected snag. Avoid signing important papers, travelling or starting something new; eat light and stay calm.', 'A Chandrashtama day. Be patient in conversation and avoid arguments. Do routine work only and leave big decisions for tomorrow.'],
+    9: ['Delays in long trips or higher studies are possible. Listen to teachers and elders, and turn to religious activity.', 'Expected support may not arrive. Carry on with patience and determination, and handle legal matters carefully.'],
+    10: ['A strong day at work. A long-awaited target comes closer, and business owners may find good new deals.', 'Your skills get recognised. Responsibilities rise but you can handle them. Hold important meetings today.'],
+    11: ['Income may rise or an expected payment may arrive. Relatives and friends help. Good for fresh starts.', 'A lucky day. Pleasant news may arrive from a friend or the workplace. Good for study and investment planning.'],
+    12: ['Unplanned expenses may leave cash short, and less rest brings tiredness. Turn to religious activity and helping relatives.', 'Avoid unnecessary trips and spending. Poor sleep may cause unease, so spend time somewhere calm.']
+  }
+};
+
 const LAGNA_TXT = {
   si: {
     nLagna: 'ලග්න පලාපල',
@@ -203,7 +235,7 @@ const LAGNA_TXT = {
     lgAmbig: 'ඒ දවසේ චන්ද්‍රයා රාශි දෙකක ගමන් කරන බැවින්, උපන් වේලාව නැතිව නිවැරදි චන්ද්‍ර රාශිය කිව නොහැක ({0} හෝ {1}).',
     lgEdge: 'ලග්නය රාශි සීමාවට ආසන්නයි. උපන් වේලාව විනාඩි කිහිපයකින් වෙනස් නම් ලග්නයත් වෙනස් විය හැක. ජ්‍යෝතිෂවේදියෙකු සමඟ තහවුරු කරගන්න.',
     lgBirthNote: 'ලාහිරි අයනාංශය සහ ශ්‍රී ලංකාවේ එකල පැවති වේලා කලාපය භාවිත කරයි. ලග්නය සෑම පැය 2කට පමණ වරක් වෙනස් වේ.',
-    lgDeg: '{0}°{1}′',
+    lgDeg: '{0}°{1}′', lgMore: 'වෙනත් අඩවිවල පලාපල (ඔවුන්ගේ අඩවියේම විවෘත වේ)',
     lgNote: 'මෙම පලාපල සාම්ප්‍රදායික චන්ද්‍ර ගෝචර ක්‍රමයට (රාශියට සාපේක්ෂව චන්ද්‍රයාගේ ස්ථානය) පරිගණකයෙන් ගණනය කළ සාමාන්‍ය මාර්ගෝපදේශයකි. ජාතක පත්‍රයක් බලා කරන පෞද්ගලික පලාපල නොවේ. විනෝදය සහ උනන්දුව සඳහා පමණයි. වැදගත් තීරණ සඳහා සුදුසුකම් ලත් ජ්‍යෝතිෂවේදියෙකුගෙන් විමසන්න. කාල ගණනය ආසන්න ය (විනාඩි කිහිපයක වෙනසක් තිබිය හැක). පෝය සහ නිල දින සඳහා ශ්‍රී ලංකා නිල දින දර්ශනය බලන්න.',
     lgSigns: [
       { n: 'මේෂ', lord: 'කුජ (අඟහරු)', el: 'ගිනි', col: 'රතු', trait: 'ධෛර්යවන්ත, ක්‍රියාශීලී, නායකත්වයට කැමතියි. ඉක්මන් තීරණ ගන්නා නමුත් ඉවසීම අඩුයි.' },
@@ -264,7 +296,7 @@ const LAGNA_TXT = {
     lgAmbig: 'The Moon changes sign during that day, so the Moon sign cannot be known without a birth time ({0} or {1}).',
     lgEdge: 'Your lagna is close to a sign boundary. If your birth time is off by a few minutes it may change. Please confirm with an astrologer.',
     lgBirthNote: 'Uses the Lahiri ayanamsa and the Sri Lanka time zone in force on that date. The lagna changes roughly every 2 hours.',
-    lgDeg: '{0}°{1}′',
+    lgDeg: '{0}°{1}′', lgMore: 'Horoscopes on other sites (opens on their own site)',
     lgNote: "This is a general guide computed by computer using the traditional Moon-transit (Chandra gochara) method: where the Moon sits relative to your sign. It is not a personal reading from a birth chart. For entertainment and interest only; consult a qualified astrologer for important decisions. Timings are approximate (a few minutes either way). For Poya days and official dates, check the official Sri Lankan calendar.",
     lgSigns: [
       { n: 'Aries', lord: 'Mars', el: 'Fire', col: 'Red', trait: 'Bold, energetic and a natural leader. Quick to decide, short on patience.' },
@@ -369,13 +401,19 @@ function lgRenderDetail() {
     `<div class="lg-dh"><span class="lg-bigg" aria-hidden="true">${D.g}</span><div><h3>${esc(S.n)}</h3>` +
     `<p class="lg-moonh">${esc(t('lgMoonHouse', h))}${h === 8 ? ' · <b class="warn">' + esc(t('lgC8')) + '</b>' : ''}</p></div></div>` +
     `<h4 class="sub">${esc(t('lgReadH'))}</h4>` +
-    `<p class="lg-read">${esc(t('lgHouses')[h])}</p>` +
+    `<p class="lg-read">${esc(lgReading(h))}</p>` +
     `<ul class="lg-areas">${area('lgAll', sc[0])}${area('lgWork', sc[1])}${area('lgLove', sc[2])}${area('lgHealth', sc[3])}</ul>` +
     `<h4 class="sub">${esc(t('lgWeek'))}</h4><ul class="lg-week">${week}</ul><p class="hint">${esc(t('lgWeekNote'))}</p>` +
     `<h4 class="sub">${esc(t('lgTrait'))}</h4><p class="lg-trait">${esc(S.trait)}</p>` +
     `<dl class="facts lg-facts"><div><dt>${esc(t('lgLord'))}</dt><dd>${esc(S.lord)}</dd></div><div><dt>${esc(t('lgElem'))}</dt><dd>${esc(S.el)}</dd></div>` +
     `<div><dt>${esc(t('lgCol'))}</dt><dd>${esc(S.col)}</dd></div><div><dt>${esc(t('lgNum'))}</dt><dd>${D.num}</dd></div>` +
     `<div><dt>${esc(t('lgLuckyDay'))}</dt><dd>${esc(dn.dow[D.day])}</dd></div></dl>`;
+}
+
+function lgReading(h) {                       // රාශිය සහ දිනය අනුව වාක්‍ය 3න් එකක්
+  const vs = [t('lgHouses')[h]].concat((LG_EXTRA[LANG] || LG_EXTRA.si)[h] || []);
+  const L = lgLocal(lgNowMs), day = Math.floor(Date.UTC(L.y, L.mo, L.d) / 86400000);
+  return vs[(day + lgSel * 5) % vs.length];
 }
 
 function lgSelect(i, scroll) {
