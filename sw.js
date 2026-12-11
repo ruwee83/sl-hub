@@ -1,5 +1,5 @@
-const CACHE = 'slhub-site-v4';
-const FILES = ['./', './index.html', './style.css', './app.js', './lagna.js', './logo-512.png', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'slhub-site-v5';
+const FILES = ['./', './index.html', './style.css', './app.js', './lagna.js', './lagna-phrases.js', './logo-512.png', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
