@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07122b">
-<meta name="description" content="SL Hub: Sri Lanka news headlines, island-wide weather and FM radio in one place.">
+<meta name="description" content="SL Hub: Sri Lanka news headlines, island-wide weather, daily horoscope (lagna palapala) and FM radio in one place.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SL Hub">
-<title>SL Hub - ශ්‍රී ලංකා පුවත්, කාලගුණය, රේඩියෝ</title>
+<title>SL Hub - ශ්‍රී ලංකා පුවත්, කාලගුණය, ලග්න පලාපල, රේඩියෝ</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="logo-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,6 +26,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#news" data-i18n="nNews">පුවත්</a>
       <a href="#weather" data-i18n="nWeather">කාලගුණය</a>
+      <a href="#lagna" data-i18n="nLagna">ලග්න පලාපල</a>
       <a href="#radio" data-i18n="nRadio">රේඩියෝ</a>
     </nav>
     <div class="tools">
@@ -120,7 +121,33 @@
   </div>
 </section>
 
-<section class="sec" id="radio">
+<section class="sec" id="lagna">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 data-i18n="lgH">ලග්න පලාපල</h2><p class="sub" data-i18n="lgSub"></p></div>
+    </div>
+    <div class="lg-today" id="lgToday" aria-live="polite"></div>
+    <h3 class="lg-h" data-i18n="lgPick">ඔබේ ලග්නය / රාශිය තෝරන්න</h3>
+    <div class="lg-signs" id="lgSigns" role="group" data-i18n-aria="lgSignAria"></div>
+    <div class="lg-grid">
+      <article class="lg-detail" id="lgDetail" aria-live="polite"></article>
+      <aside class="lg-find">
+        <h3 data-i18n="lgFindH">ඔබේ ලග්නය සොයන්න</h3>
+        <p class="sub" data-i18n="lgFindSub"></p>
+        <form id="lgForm" novalidate>
+          <label class="fl"><span data-i18n="lgDate">උපන් දිනය</span><input type="date" id="lgBDate" min="1900-01-01"></label>
+          <label class="fl"><span data-i18n="lgTime">උපන් වේලාව</span><input type="time" id="lgBTime"></label>
+          <label class="fl"><span data-i18n="lgPlace">උපන් ස්ථානය</span><select id="lgBPlace"></select></label>
+          <button type="submit" class="btn gold" data-i18n="lgCalc">ගණනය කරන්න</button>
+        </form>
+        <div id="lgResult" aria-live="polite"></div>
+      </aside>
+    </div>
+    <p class="hint lg-note" data-i18n="lgNote"></p>
+  </div>
+</section>
+
+<section class="sec alt" id="radio">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 data-i18n="radioH">SL Radio</h2><p class="sub" data-i18n="radioSub"></p></div>
@@ -233,6 +260,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" preload="none"></audio>
 
+<script src="lagna.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
