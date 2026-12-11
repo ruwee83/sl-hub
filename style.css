@@ -399,3 +399,8 @@ body.has-mini .foot { padding-bottom: 110px }
   .lg-today { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .lg-signs { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
+.lg-pick { max-width: 260px; margin-bottom: 18px }
+.lg-left { min-width: 0 }
+.lg-compat { margin-top: 18px }
+.lg-copy { margin-top: 12px; display: flex; align-items: center; gap: 12px; color: var(--mut); font-size: .88rem }
+.lg-day .btn { margin-left: 10px }
