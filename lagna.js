@@ -111,9 +111,25 @@ const LG = (() => {
     }
     return null;
   }
+  /* ඊළඟ නැකත් මාරුව (චන්ද්‍රයා): විනාඩි 1ක නිරවද්‍යතාවයෙන් */
+  function nextNakChange(ms) {
+    const span = 360 / 27;
+    const n0 = Math.floor(moonSid(jd(ms)) / span) % 27;
+    let a = ms; const step = 15 * 60000;
+    for (let i = 0; i < 240; i++) {
+      const b = a + step;
+      if (Math.floor(moonSid(jd(b)) / span) % 27 !== n0) {
+        let lo = a, hi = b;
+        while (hi - lo > 30000) { const mid = (lo + hi) / 2; if (Math.floor(moonSid(jd(mid)) / span) % 27 === n0) lo = mid; else hi = mid }
+        return { at: Math.round(hi / 60000) * 60000, to: (n0 + 1) % 27 };
+      }
+      a = b;
+    }
+    return null;
+  }
   /* ඊළඟ පසළොස්වක (180°) හෝ අමාවක (0°): පැයෙන් පැයට සොයා, විනාඩියට සිහින් කරයි */
   function nextPhase(ms, target) {
-    const f = t => { const e = elong(jd(t)); return nm(e - target + 180) - 180 };  // -180..180, 0 = ඉලක්කය
+    const f = t => { const e = elong(jd(t)); return nm(e - target + 180) - 180 };
     let a = ms, fa = f(a);
     for (let i = 0; i < 24 * 32; i++) {
       const b = a + 3600000, fb = f(b);
@@ -159,7 +175,7 @@ const LG = (() => {
     }
     return out;
   }
-  return { jd, moonSid, ascSid, sunTimes, kalaya, info, nextSignChange, nextPhase, birth, tithiOf };
+  return { jd, moonSid, ascSid, sunTimes, kalaya, info, nextSignChange, nextNakChange, nextPhase, birth, tithiOf };
 })();
 
 /* රාශි පිළිබඳ ස්ථාවර දත්ත: ග්‍රහ අධිපති අනුව ශුභ අංකය සහ දිනය (ඉරිදා = 0) */
@@ -210,9 +226,10 @@ const LAGNA_TXT = {
   si: {
     nLagna: 'ලග්න පලාපල',
     lgH: 'ලග්න පලාපල',
-    lgSub: 'අද දවසේ චන්ද්‍ර ගෝචරය අනුව රාශි 12 හි පලාපල. රාහු කාලය, නැකත සහ තිථියත් සමඟ.',
-    lgToday: 'අද', lgColombo: 'කොළඹ අනුව',
+    lgSub: 'චන්ද්‍ර ගෝචරය අනුව රාශි 12 හි පලාපල. රාහු කාලය, නැකත සහ තිථියත් සමඟ.',
+    lgToday: 'අද', lgSelectedDay: 'තෝරාගත් දිනය', lgBackToday: 'අද දිනට', lgColombo: 'කොළඹ අනුව',
     lgMoon: 'චන්ද්‍ර රාශිය', lgNak: 'නැකත', lgTithi: 'තිථිය',
+    lgNakMoves: '{0} සිට {1} නැකතට',
     lgRahu: 'රාහු කාලය', lgGul: 'ගුලික කාලය', lgYama: 'යම ගණ්ඩ කාලය', lgAvoid: 'වැදගත් වැඩ ආරම්භ කිරීම මඟ හරින්න',
     lgSunrise: 'හිරු උදාව', lgSunset: 'හිරු බැසීම',
     lgMoves: '{0} සිට {1} රාශියේ', lgPada: 'පාදය {0}',
@@ -220,12 +237,15 @@ const LAGNA_TXT = {
     lgNextFull: 'ඊළඟ පසළොස්වක', lgNextNew: 'ඊළඟ අමාවක', lgApprox: 'ආසන්න',
     lgPick: 'ඔබේ ලග්නය / රාශිය තෝරන්න',
     lgSignAria: 'රාශි 12',
-    lgReadH: 'අද පලාපල', lgMoonHouse: 'චන්ද්‍රයා ඔබේ {0} වැනි රාශියේ',
+    lgReadH: 'පලාපල', lgMoonHouse: 'චන්ද්‍රයා ඔබේ {0} වැනි රාශියේ',
     lgAll: 'සමස්ත', lgWork: 'ධනය · රැකියාව', lgLove: 'ආදරය · පවුල', lgHealth: 'සෞඛ්‍යය',
     lgLord: 'අධිපති ග්‍රහයා', lgElem: 'මූලද්‍රව්‍යය', lgCol: 'ශුභ වර්ණය', lgNum: 'ශුභ අංකය', lgLuckyDay: 'ශුභ දිනය',
     lgTrait: 'රාශියේ ස්වභාවය', lgWeek: 'ඉදිරි දින 7',
     lgWeekNote: 'සෑම දවසකම මධ්‍යාහ්නයේ චන්ද්‍ර ස්ථානය අනුව. ⚠ = චන්ද්‍රාෂ්ටම දිනය.',
     lgC8: 'චන්ද්‍රාෂ්ටම', lgOutOf: '5න් {0}',
+    lgCompatH: 'චන්ද්‍ර රාශිය සමඟ ගැළපීම',
+    lgCompatTip: 'මූලද්‍රව්‍ය සහ රාශි පිහිටීම මත පදනම් වූ සරල සැසඳීමකි.',
+    lgCopied: 'පලාපලය පිටපත් කරන ලදී',
     lgFindH: 'ඔබේ ලග්නය සොයන්න',
     lgFindSub: 'උපන් දිනය, වේලාව සහ ස්ථානය අනුව ලග්නය, චන්ද්‍ර රාශිය සහ නැකත ගණනය කරයි.',
     lgDate: 'උපන් දිනය', lgTime: 'උපන් වේලාව (දන්නා නම්)', lgPlace: 'උපන් ස්ථානය', lgCalc: 'ගණනය කරන්න',
@@ -271,9 +291,10 @@ const LAGNA_TXT = {
   en: {
     nLagna: 'Horoscope',
     lgH: 'Daily Horoscope',
-    lgSub: "Today's Moon-transit reading for all 12 signs, with Rahu Kalaya, nakshatra and tithi.",
-    lgToday: 'Today', lgColombo: 'for Colombo',
+    lgSub: "Moon-transit reading for all 12 signs, with Rahu Kalaya, nakshatra and tithi.",
+    lgToday: 'Today', lgSelectedDay: 'Selected date', lgBackToday: 'Back to today', lgColombo: 'for Colombo',
     lgMoon: 'Moon sign', lgNak: 'Nakshatra', lgTithi: 'Tithi',
+    lgNakMoves: 'Moves to {1} at {0}',
     lgRahu: 'Rahu Kalaya', lgGul: 'Gulika Kalaya', lgYama: 'Yamaganda Kalaya', lgAvoid: 'Avoid starting important work',
     lgSunrise: 'Sunrise', lgSunset: 'Sunset',
     lgMoves: 'Moves to {1} at {0}', lgPada: 'Pada {0}',
@@ -281,12 +302,15 @@ const LAGNA_TXT = {
     lgNextFull: 'Next full moon', lgNextNew: 'Next new moon', lgApprox: 'approx.',
     lgPick: 'Pick your lagna / sign',
     lgSignAria: 'The 12 signs',
-    lgReadH: "Today's reading", lgMoonHouse: 'Moon is in your house {0}',
+    lgReadH: "Reading", lgMoonHouse: 'Moon is in your house {0}',
     lgAll: 'Overall', lgWork: 'Work · Money', lgLove: 'Love · Family', lgHealth: 'Health',
     lgLord: 'Ruling planet', lgElem: 'Element', lgCol: 'Lucky colour', lgNum: 'Lucky number', lgLuckyDay: 'Lucky day',
     lgTrait: 'About this sign', lgWeek: 'Next 7 days',
     lgWeekNote: "Based on the Moon's position at noon each day. ⚠ = Chandrashtama day.",
     lgC8: 'Chandrashtama', lgOutOf: '{0} out of 5',
+    lgCompatH: "Harmony with Moon sign",
+    lgCompatTip: 'Simple comparison based on element and sign house placement.',
+    lgCopied: 'Reading copied',
     lgFindH: 'Find your lagna',
     lgFindSub: 'Enter your birth date, time and place to calculate your lagna (ascendant), Moon sign and nakshatra.',
     lgDate: 'Birth date', lgTime: 'Birth time (if known)', lgPlace: 'Birth place', lgCalc: 'Calculate',
@@ -334,15 +358,19 @@ const LAGNA_TXT = {
 /* ---------- පෙන්වීම ---------- */
 const K_SIGN = 'slhub_sign';
 const LG_COLOMBO = [6.9271, 79.8612];
-let lgSel = 0, lgNowMs = Date.now(), lgBirthRes = null;
+let lgSel = 0, lgNowMs = Date.now(), lgCustomDate = false, lgBirthRes = null;
 
-function lgHM(dec) {                         // දශම පැය -> "7:30 AM"
+function lgHM(dec) {
   let m = Math.round(dec * 60); const h = Math.floor(m / 60) % 24; m %= 60;
   const f = fmt12(h, m); return f.t + ' ' + f.ap;
 }
 function lgLocal(ms) { const x = new Date(ms + 330 * 60000); return { y: x.getUTCFullYear(), mo: x.getUTCMonth(), d: x.getUTCDate(), dow: x.getUTCDay(), h: x.getUTCHours(), mi: x.getUTCMinutes() } }
-function lgStamp(ms) {                       // "අද 3:25 PM" හෝ "සඳුදා 3:25 PM"
-  const L = lgLocal(ms), now = lgLocal(Date.now()), f = fmt12(L.h, L.mi);
+function lgIsSameDay(aMs, bMs) {
+  const a = lgLocal(aMs), b = lgLocal(bMs);
+  return a.y === b.y && a.mo === b.mo && a.d === b.d;
+}
+function lgStamp(ms) {
+  const L = lgLocal(ms), ref = lgCustomDate ? lgNowMs : Date.now(), now = lgLocal(ref), f = fmt12(L.h, L.mi);
   const same = L.y === now.y && L.mo === now.mo && L.d === now.d;
   const day = same ? t('lgToday') : I18N[LANG].dowS[L.dow] + ' ' + L.d;
   return day + ' ' + f.t + ' ' + f.ap;
@@ -355,27 +383,47 @@ function lgTithiName(n) {
   if (n === 15) return t('lgFullT'); if (n === 30) return t('lgNewT');
   return (n < 15 ? t('lgPura') : t('lgAva')) + ' · ' + t('lgTithis')[(n - 1) % 15];
 }
-/* ඉදිරි දින 7 සඳහා මධ්‍යාහ්න (12:00) චන්ද්‍ර රාශි */
-function lgNoon(offset) { const L = lgLocal(Date.now()); return Date.UTC(L.y, L.mo, L.d + offset, 12, 0) - 330 * 60000 }
+function lgNoon(offset) { const L = lgLocal(lgNowMs); return Date.UTC(L.y, L.mo, L.d + offset, 12, 0) - 330 * 60000 }
+
+function lgCompatScore(a, b) {
+  if (a === b) return 4;
+  const signs = LAGNA_TXT.en.lgSigns;
+  const ea = signs[a].el, eb = signs[b].el;
+  const compatPair = (ea === 'Fire' && eb === 'Air') || (ea === 'Air' && eb === 'Fire') ||
+                     (ea === 'Earth' && eb === 'Water') || (ea === 'Water' && eb === 'Earth');
+  const dist = ((b - a + 12) % 12) + 1;
+  if (dist === 6 || dist === 8 || dist === 12) return 2;
+  if (ea === eb || compatPair) return 5;
+  if (dist === 5 || dist === 9 || dist === 7) return 4;
+  return 3;
+}
 
 function lgRenderToday() {
   const el = $('lgToday'); if (!el) return;
-  const now = lgNowMs, L = lgLocal(now), inf = LG.info(now), ch = LG.nextSignChange(now);
+  const now = lgNowMs, L = lgLocal(now), inf = LG.info(now);
+  const ch = LG.nextSignChange(now), nkCh = LG.nextNakChange(now);
   const st = LG.sunTimes(L.y, L.mo, L.d, LG_COLOMBO[0], LG_COLOMBO[1]) || { rise: 6, set: 18 };
   const kal = k => { const r = LG.kalaya(k, L.dow, st.rise, st.set); return lgHM(r.from) + ' – ' + lgHM(r.to) };
   const nf = LG.nextPhase(now, 180), nn = LG.nextPhase(now, 0);
   const dn = I18N[LANG];
+  const dayLabel = lgCustomDate ? t('lgSelectedDay') : dn.dow[L.dow];
+  const resetBtn = lgCustomDate
+    ? ` <button type="button" class="btn ghost sm" id="lgResetDate">${esc(t('lgBackToday'))}</button>`
+    : '';
   el.innerHTML =
-    `<div class="lg-day"><b>${esc(dn.dow[L.dow])}, ${esc(lgDate(now))}</b>` +
+    `<div class="lg-day"><b>${esc(dayLabel)}: ${esc(dn.dow[L.dow])}, ${esc(lgDate(now))}</b>${resetBtn}` +
     `<span>${esc(t('lgSunrise'))} ${esc(lgHM(st.rise))} · ${esc(t('lgSunset'))} ${esc(lgHM(st.set))} <em>(${esc(t('lgColombo'))})</em></span></div>` +
     `<div class="lg-card"><div class="lg-k">${esc(t('lgMoon'))}</div><div class="lg-v">${LG_SIGNS[inf.rashi].g} ${esc(lgSignName(inf.rashi))}</div>` +
     (ch ? `<div class="lg-s">${esc(t('lgMoves', lgStamp(ch.at), lgSignName(ch.to)))}</div>` : '') + `</div>` +
-    `<div class="lg-card"><div class="lg-k">${esc(t('lgNak'))}</div><div class="lg-v">${esc(t('lgNaks')[inf.nak])}</div><div class="lg-s">${esc(t('lgPada', inf.pada))}</div></div>` +
+    `<div class="lg-card"><div class="lg-k">${esc(t('lgNak'))}</div><div class="lg-v">${esc(t('lgNaks')[inf.nak])}</div>` +
+    `<div class="lg-s">${esc(t('lgPada', inf.pada))}${nkCh ? ' · ' + esc(t('lgNakMoves', lgStamp(nkCh.at), t('lgNaks')[nkCh.to])) : ''}</div></div>` +
     `<div class="lg-card"><div class="lg-k">${esc(t('lgTithi'))}</div><div class="lg-v">${esc(lgTithiName(inf.tithi))}</div>` +
     `<div class="lg-s">${nf ? esc(t('lgNextFull')) + ': ' + esc(lgDate(nf)) + ' · ' : ''}${nn ? esc(t('lgNextNew')) + ': ' + esc(lgDate(nn)) : ''} (${esc(t('lgApprox'))})</div></div>` +
     `<div class="lg-card bad"><div class="lg-k">${esc(t('lgRahu'))}</div><div class="lg-v">${esc(kal('rahu'))}</div><div class="lg-s">${esc(t('lgAvoid'))}</div></div>` +
     `<div class="lg-card bad"><div class="lg-k">${esc(t('lgGul'))}</div><div class="lg-v">${esc(kal('gulika'))}</div></div>` +
     `<div class="lg-card bad"><div class="lg-k">${esc(t('lgYama'))}</div><div class="lg-v">${esc(kal('yama'))}</div></div>`;
+  const rb = $('lgResetDate');
+  if (rb) rb.addEventListener('click', lgResetToday);
 }
 
 function lgRenderSigns() {
@@ -394,7 +442,7 @@ function lgRenderDetail() {
   const area = (k, v) => `<li><span>${esc(t(k))}</span>${lgDots(v)}</li>`;
   const week = [0, 1, 2, 3, 4, 5, 6].map(o => {
     const ms = lgNoon(o), L = lgLocal(ms), r = LG.info(ms).rashi, hh = lgHouse(lgSel, r), v = LG_HOUSE[hh][0];
-    return `<li class="${v >= 4 ? 'good' : v <= 2 ? 'low' : ''}"><span class="w-d">${esc(o === 0 ? t('lgToday') : dn.dowS[L.dow])}</span><span class="w-n">${L.d}</span>${lgDots(v)}` +
+    return `<li class="${v >= 4 ? 'good' : v <= 2 ? 'low' : ''}"><span class="w-d">${esc(o === 0 && !lgCustomDate ? t('lgToday') : dn.dowS[L.dow])}</span><span class="w-n">${L.d}</span>${lgDots(v)}` +
       `<span class="w-w">${hh === 8 ? '⚠ ' + esc(t('lgC8')) : '&nbsp;'}</span></li>`;
   }).join('');
   el.innerHTML =
@@ -408,9 +456,16 @@ function lgRenderDetail() {
     `<dl class="facts lg-facts"><div><dt>${esc(t('lgLord'))}</dt><dd>${esc(S.lord)}</dd></div><div><dt>${esc(t('lgElem'))}</dt><dd>${esc(S.el)}</dd></div>` +
     `<div><dt>${esc(t('lgCol'))}</dt><dd>${esc(S.col)}</dd></div><div><dt>${esc(t('lgNum'))}</dt><dd>${D.num}</dd></div>` +
     `<div><dt>${esc(t('lgLuckyDay'))}</dt><dd>${esc(dn.dow[D.day])}</dd></div></dl>`;
+
+  const compatBox = $('lgCompat');
+  if (compatBox) {
+    const cs = lgCompatScore(lgSel, inf.rashi);
+    compatBox.innerHTML = `<h4 class="sub">${esc(t('lgCompatH'))} (${esc(lgSignName(inf.rashi))})</h4>` +
+      `<div>${lgDots(cs)}</div><p class="hint">${esc(t('lgCompatTip'))}</p>`;
+  }
 }
 
-function lgReading(h) {                       // රාශිය සහ දිනය අනුව වාක්‍ය 3න් එකක්
+function lgReading(h) {
   const vs = [t('lgHouses')[h]].concat((LG_EXTRA[LANG] || LG_EXTRA.si)[h] || []);
   const L = lgLocal(lgNowMs), day = Math.floor(Date.UTC(L.y, L.mo, L.d) / 86400000);
   return vs[(day + lgSel * 5) % vs.length];
@@ -419,6 +474,37 @@ function lgReading(h) {                       // රාශිය සහ දි�
 function lgSelect(i, scroll) {
   lgSel = i; save(K_SIGN, i); lgRenderSigns(); lgRenderDetail();
   if (scroll) { const d = $('lgDetail'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }
+}
+
+function lgSetDate(isoStr) {
+  if (!isoStr) { lgResetToday(); return }
+  const [y, m, d] = isoStr.split('-').map(Number);
+  if (!y || !m || !d) return;
+  const candidate = Date.UTC(y, m - 1, d, 12, 0) - 330 * 60000;
+  lgCustomDate = !lgIsSameDay(candidate, Date.now());
+  lgNowMs = lgCustomDate ? candidate : Date.now();
+  lgRenderToday(); lgRenderSigns(); lgRenderDetail();
+}
+
+function lgResetToday() {
+  lgCustomDate = false;
+  lgNowMs = Date.now();
+  const dp = $('lgPickDate');
+  if (dp) {
+    const L = lgLocal(lgNowMs);
+    dp.value = `${L.y}-${String(L.mo + 1).padStart(2, '0')}-${String(L.d).padStart(2, '0')}`;
+  }
+  lgRenderToday(); lgRenderSigns(); lgRenderDetail();
+}
+
+function lgCopyReading() {
+  const S = t('lgSigns')[lgSel], inf = LG.info(lgNowMs), h = lgHouse(lgSel, inf.rashi);
+  const text = `${S.n} — ${lgDate(lgNowMs)} (${t('lgReadH')})\n${lgReading(h)}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const st = $('lgCopyStatus');
+  if (st) st.textContent = t('lgCopied');
 }
 
 function lgRenderResult() {
@@ -461,17 +547,37 @@ function lgFillPlaces() {
   sel.value = cur;
 }
 
-function lgRenderAll() { lgNowMs = Date.now(); lgRenderToday(); lgRenderSigns(); lgRenderDetail(); lgFillPlaces(); lgRenderResult() }
+function lgRenderAll() {
+  if (!lgCustomDate) lgNowMs = Date.now();
+  lgRenderToday(); lgRenderSigns(); lgRenderDetail(); lgFillPlaces(); lgRenderResult();
+}
+
+function lgTickIfLive() {
+  if (lgCustomDate) return;
+  lgNowMs = Date.now();
+  lgRenderToday(); lgRenderSigns(); lgRenderDetail();
+}
 
 function initLagna() {
   if (!$('lagna')) return;
   const s = load(K_SIGN, 0); lgSel = Number.isInteger(s) && s >= 0 && s < 12 ? s : 0;
-  const bd = $('lgBDate'); if (bd) { const L = lgLocal(Date.now()); bd.max = `${L.y}-${String(L.mo + 1).padStart(2, '0')}-${String(L.d).padStart(2, '0')}` }
+  const nowLoc = lgLocal(Date.now());
+  const todayIso = `${nowLoc.y}-${String(nowLoc.mo + 1).padStart(2, '0')}-${String(nowLoc.d).padStart(2, '0')}`;
+  const bd = $('lgBDate'); if (bd) bd.max = todayIso;
+  const dp = $('lgPickDate');
+  if (dp) {
+    if (!dp.value) dp.value = todayIso;
+    dp.addEventListener('change', e => lgSetDate(e.target.value));
+  }
+  const rd = $('lgResetDate');
+  if (rd) rd.addEventListener('click', lgResetToday);
   $('lgSigns').addEventListener('click', e => { const b = e.target.closest('.lg-sign'); if (b) lgSelect(+b.dataset.i, true) });
   $('lgResult').addEventListener('click', e => { const b = e.target.closest('[data-sign]'); if (b) lgSelect(+b.dataset.sign, true) });
   $('lgForm').addEventListener('submit', lgCalc);
+  const copyBtn = $('lgCopyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', lgCopyReading);
   onLang(lgRenderAll);
   lgRenderAll();
-  setInterval(() => { lgNowMs = Date.now(); lgRenderToday(); lgRenderSigns(); lgRenderDetail() }, 5 * 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { lgNowMs = Date.now(); lgRenderToday(); lgRenderSigns(); lgRenderDetail() } });
-}
+  setInterval(lgTickIfLive, 5 * 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) lgTickIfLive() });
+                                             }
