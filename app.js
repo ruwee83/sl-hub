@@ -174,7 +174,7 @@ function setLang(l) { LANG = l; save(K_LANG, l); applyI18n() }
 let THEME = load(K_THEME, 'dark'); if (THEME !== 'light') THEME = 'dark';
 function applyTheme() {
   document.documentElement.dataset.theme = THEME;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME === 'dark' ? '#07122b' : '#eef4fb';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME === 'dark' ? '#07122b' : '#f4ecdf';
   const b = $('themeBtn'); if (b) { b.textContent = THEME === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', t(THEME === 'dark' ? 'themeToLight' : 'themeToDark')) }
 }
 function toggleTheme() { THEME = THEME === 'dark' ? 'light' : 'dark'; save(K_THEME, THEME); applyTheme() }
