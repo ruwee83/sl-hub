@@ -180,7 +180,7 @@ const SL_PHOTOS = [
   if (!root) return;
   const layers = [...root.querySelectorAll('.bs')];
   if (layers.length < 2) return;
-  const isLight = () => document.documentElement.dataset.theme === 'light';
+  const isLight = () => document.documentElement.dataset.theme !== 'dark';
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'si');
   const day = Math.floor(Date.now() / 86400000);
   let idx = day % ALL.length, cur = 0, timer = null;

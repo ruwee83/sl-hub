@@ -5,7 +5,7 @@ const I18N = {
     pageTitle: 'SL Hub - ශ්‍රී ලංකා පුවත්, කාලගුණය, ලග්න පලාපල, රේඩියෝ',
     skip: 'ප්‍රධාන අන්තර්ගතයට යන්න',
     nNews: 'පුවත්', nWeather: 'කාලගුණය', nRadio: 'රේඩියෝ',
-    themeToLight: 'ආලෝක තේමාවට මාරු වන්න', themeToDark: 'අඳුරු තේමාවට මාරු වන්න', langAria: 'භාෂාව මාරු කරන්න',
+    themeToLight: 'ආලෝක තේමාවට මාරු වන්න', themeToSoft: 'මෘදු pastel තේමාවට මාරු වන්න', themeToDark: 'අඳුරු තේමාවට මාරු වන්න', langAria: 'භාෂාව මාරු කරන්න',
     heroH: 'ශ්‍රී ලංකාව, මේ මොහොතේ',
     heroP: 'අලුත්ම පුවත්, ඔබේ නගරයේ කාලගුණය සහ ප්‍රියතම රේඩියෝ නාලිකා, එකම තැනක.',
     heroPlay: 'රේඩියෝව අහන්න', heroRead: 'අද පුවත් කියවන්න',
@@ -73,7 +73,7 @@ const I18N = {
     pageTitle: 'SL Hub - Sri Lanka news, weather, horoscope and radio',
     skip: 'Skip to main content',
     nNews: 'News', nWeather: 'Weather', nRadio: 'Radio',
-    themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme', langAria: 'Change language',
+    themeToLight: 'Switch to light theme', themeToSoft: 'Switch to soft pastel theme', themeToDark: 'Switch to dark theme', langAria: 'Change language',
     heroH: 'Sri Lanka, right now',
     heroP: 'The latest news, your city’s weather and your favourite radio stations in one place.',
     heroPlay: 'Listen to radio', heroRead: 'Read today’s news',
@@ -171,13 +171,14 @@ function applyI18n() {
 function setLang(l) { LANG = l; save(K_LANG, l); applyI18n() }
 
 /* ---------- තේමාව ---------- */
-let THEME = load(K_THEME, 'dark'); if (THEME !== 'light') THEME = 'dark';
+const THEMES = ['dark', 'light', 'soft'];
+let THEME = load(K_THEME, 'dark'); if (!THEMES.includes(THEME)) THEME = 'dark';
 function applyTheme() {
   document.documentElement.dataset.theme = THEME;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME === 'dark' ? '#07122b' : '#f4ecdf';
-  const b = $('themeBtn'); if (b) { b.textContent = THEME === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', t(THEME === 'dark' ? 'themeToLight' : 'themeToDark')) }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = ({ dark: '#07122b', light: '#f4ecdf', soft: '#fbf1e3' })[THEME];
+  const b = $('themeBtn'); if (b) { const nx = THEMES[(THEMES.indexOf(THEME) + 1) % THEMES.length]; b.textContent = ({ dark: '☾', light: '☀', soft: '✿' })[nx]; b.setAttribute('aria-label', t(({ dark: 'themeToDark', light: 'themeToLight', soft: 'themeToSoft' })[nx])) }
 }
-function toggleTheme() { THEME = THEME === 'dark' ? 'light' : 'dark'; save(K_THEME, THEME); applyTheme() }
+function toggleTheme() { THEME = THEMES[(THEMES.indexOf(THEME) + 1) % THEMES.length]; save(K_THEME, THEME); applyTheme() }
 
 /* ---------- Toast ---------- */
 function toast(msg, ms = 2800) {
